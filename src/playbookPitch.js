@@ -9,41 +9,48 @@ export function drawPlay(context, play, time, lineup) {
   const { canvas } = context;
   context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   const surround = context.createLinearGradient(0, 0, width, height);
-  surround.addColorStop(0, "#2c1c23");
-  surround.addColorStop(0.48, "#141419");
-  surround.addColorStop(1, "#21232a");
+  surround.addColorStop(0, "#20221a");
+  surround.addColorStop(1, "#101111");
   context.fillStyle = surround;
   context.fillRect(0, 0, width, height);
-  context.fillStyle = "#fcf5f6";
+  context.fillStyle = "#f8f9f2";
   context.font = "bold 24px system-ui";
   context.textAlign = "left";
   context.fillText(play.title, 28, 36, 350);
   context.textAlign = "right";
   context.font = "bold 14px system-ui";
-  context.fillStyle = "#ffb9be";
+  context.fillStyle = "#ecff38";
   context.fillText("5v5 · 1–2–1  /  ATTACK →", 612, 35);
 
-  // Burn the glass surface into the canvas so it travels with the GIF.
-  context.fillStyle = "#101419";
+  // Draw the glass surface and grid into the exported artwork.
+  context.fillStyle = "#101211";
   context.beginPath();
   context.roundRect(12, 46, 616, 306, 15);
   context.fill();
-  context.strokeStyle = "#55424a";
+  context.strokeStyle = "#44483b";
   context.lineWidth = 1;
   context.stroke();
 
   const turf = context.createLinearGradient(60, 50, 560, 360);
-  turf.addColorStop(0, "#286458");
-  turf.addColorStop(0.47, "#16453e");
-  turf.addColorStop(1, "#0a2c29");
+  turf.addColorStop(0, "#242822");
+  turf.addColorStop(1, "#141716");
   context.fillStyle = turf;
   context.fillRect(28, 58, 584, 282);
-  context.fillStyle = "rgba(209, 255, 233, .045)";
-  for (let x = 28; x < 612; x += 146) context.fillRect(x, 58, 73, 282);
+  context.strokeStyle = "#ffffff15";
+  context.beginPath();
+  for (let x = 52; x < 612; x += 24) {
+    context.moveTo(x, 58);
+    context.lineTo(x, 340);
+  }
+  for (let y = 82; y < 340; y += 24) {
+    context.moveTo(28, y);
+    context.lineTo(612, y);
+  }
+  context.stroke();
 
   const reflection = context.createLinearGradient(25, 69, 390, 280);
-  reflection.addColorStop(0, "rgba(225, 255, 246, .25)");
-  reflection.addColorStop(1, "rgba(225, 255, 246, 0)");
+  reflection.addColorStop(0, "#ffffff10");
+  reflection.addColorStop(1, "#ffffff00");
   context.fillStyle = reflection;
   context.beginPath();
   context.moveTo(28, 58);
@@ -53,9 +60,15 @@ export function drawPlay(context, play, time, lineup) {
   context.closePath();
   context.fill();
 
-  context.strokeStyle = "#92c5b7";
+  context.save();
+  context.shadowColor = "#dcf52699";
+  context.shadowBlur = 6;
+  context.strokeStyle = "#e2f447";
   context.lineWidth = 2;
   context.strokeRect(28, 58, 584, 282);
+  context.restore();
+  context.strokeStyle = "#c4d355";
+  context.lineWidth = 1.5;
   context.strokeRect(28, 143, 75, 112);
   context.strokeRect(537, 143, 75, 112);
   context.strokeRect(19, 175, 9, 48);
@@ -67,7 +80,7 @@ export function drawPlay(context, play, time, lineup) {
   context.beginPath();
   context.arc(320, 199, 42, 0, Math.PI * 2);
   context.stroke();
-  context.strokeStyle = "#c2eade";
+  context.strokeStyle = "#f0ff8f";
   context.lineWidth = 1;
   context.beginPath();
   context.moveTo(29, 59);
@@ -98,7 +111,7 @@ export function drawPlay(context, play, time, lineup) {
   positions.forEach((point, index) => {
     const player = lineup[index];
     const name = player.name.trim() || (index === 2 || index === 3 ? players[index].role : "");
-    marker(point, player.number, "#d9ef9e", name);
+    marker(point, player.number, "#ecff38", name);
   });
   context.beginPath();
   context.arc(...ball, 6, 0, Math.PI * 2);
@@ -108,12 +121,12 @@ export function drawPlay(context, play, time, lineup) {
   context.stroke();
   context.textAlign = "left";
   context.font = "bold 19px system-ui";
-  context.fillStyle = "#fa8791";
+  context.fillStyle = "#ecff38";
   context.fillRect(28, 366, 3, 15);
-  context.fillStyle = "#fcf5f6";
+  context.fillStyle = "#f8f9f2";
   context.fillText(step, 42, 380, 415);
   context.textAlign = "right";
   context.font = "600 13px system-ui";
-  context.fillStyle = "#f6bdc7";
+  context.fillStyle = "#c4c7bf";
   context.fillText("Powered by Fut Studio", 612, 380);
 }
