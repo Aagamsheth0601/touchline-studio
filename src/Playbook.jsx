@@ -55,7 +55,7 @@ export default function Playbook() {
       const url = URL.createObjectURL(gif);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "touchline-5v5-give-and-go.gif";
+      link.download = "touchline-5v5-keeper-to-goal.gif";
       document.body.append(link);
       link.click();
       link.remove();
@@ -78,7 +78,7 @@ export default function Playbook() {
         <div>
           <p className="eyebrow">5-A-SIDE PLAYBOOK</p>
           <h1>Give-and-go</h1>
-          <p>Pass wide, then run behind the defender as they step toward the ball.</p>
+          <p>Build from the keeper, play a give-and-go around the defender, then finish across goal.</p>
         </div>
       </div>
       <div className="game-layout">
@@ -100,7 +100,7 @@ export default function Playbook() {
               </button>
             </div>
             <p className="playbook-status" role="status">
-              {time === duration ? "Move complete." : steps[playFrame(time).step]}
+              {steps[playFrame(time).step]}
             </p>
             <div role="status">{exporting ? "Making your GIF…" : message}</div>
             {failure && <p role="alert">{failure}</p>}
@@ -127,7 +127,7 @@ export default function Playbook() {
       </div>
       <section className="decision-card playbook-notes">
         <h2>When to use it</h2>
-        <p>Try it when a defender steps toward your teammate and leaves space behind. If the defender tracks your run, keep possession and look for another pass.</p>
+        <p>Try it when a defender steps toward your teammate and leaves space behind. If the defender tracks your run, keep possession and look for another pass. In this example, the return pass opens a lane to carry the ball and shoot across the keeper.</p>
         <a href="https://www.fifatrainingcentre.com/en/practice/futsal/block-1/passing-to-keep-possession.php">FIFA Training Centre · Futsal passing and support</a>
       </section>
     </main>

@@ -1,22 +1,28 @@
 // Coordinates are in overhead canvas units. The team attacks toward the right.
 export const width = 640;
 export const height = 400;
-export const duration = 3600;
+export const duration = 7400;
 export const players = [
   { number: 1, role: "Goalkeeper", start: [70, 199] },
-  { number: 2, role: "Cover", start: [190, 273] },
+  { number: 2, role: "Build-up player", start: [165, 273] },
   { number: 3, role: "Runner", start: [244, 191] },
   { number: 4, role: "Return passer", start: [352, 102] },
   { number: 5, role: "Far-side support", start: [454, 280] },
 ];
 const opponents = [[568, 199], [319, 189], [399, 226], [489, 130], [515, 258]];
 const runnerEnd = [450, 162];
+const shootingPoint = [508, 177];
+const goal = [619, 216];
 const ballAt = ([x, y]) => [x + 15, y - 14];
 
 export const steps = [
+  "Build from the goalkeeper",
+  "Find the runner in midfield",
   "Pass to the wide teammate",
   "Run behind the defender",
   "Play the return pass into space",
+  "Take a touch and shoot across goal",
+  "Goal!",
 ];
 
 function move(from, to, time, begin, end) {
@@ -26,15 +32,30 @@ function move(from, to, time, begin, end) {
 
 export function playFrame(time) {
   const positions = players.map(player => player.start);
-  positions[2] = move(players[2].start, runnerEnd, time, 650, duration);
+  positions[2] = time < 5250
+    ? move(players[2].start, runnerEnd, time, 3050, 5250)
+    : move(runnerEnd, shootingPoint, time, 5250, 6200);
   const defenders = [...opponents];
-  defenders[1] = move(opponents[1], [339, 142], time, 550, 2050);
+  defenders[0] = move(opponents[0], [594, 190], time, 5950, 6800);
+  defenders[1] = move(opponents[1], [339, 142], time, 3050, 4650);
   const wideBall = ballAt(players[3].start);
-  const ball = time < 2150
-    ? move(ballAt(players[2].start), wideBall, time, 250, 1150)
-    : move(wideBall, ballAt(runnerEnd), time, 2150, duration);
-  const step = time < 1150 ? 0 : time < 2150 ? 1 : 2;
-  return { positions, defenders, ball, step };
+  // Each segment begins at the previous one's endpoint, including the carry.
+  const sequence = [
+    { start: 450, end: 1400, to: ballAt(players[1].start) },
+    { start: 1550, end: 2500, to: ballAt(players[2].start) },
+    { start: 2750, end: 3600, to: wideBall },
+    { start: 4200, end: 5250, to: ballAt(runnerEnd) },
+    { start: 5250, end: 6200, to: ballAt(shootingPoint) },
+    { start: 6200, end: 6800, to: goal },
+  ];
+  let ball = ballAt(players[0].start);
+  for (const segment of sequence) {
+    if (time < segment.start) break;
+    ball = move(ball, segment.to, time, segment.start, segment.end);
+  }
+  const step = [0, 1550, 2750, 3600, 4200, 5250, 6800]
+    .filter(start => time >= start).length - 1;
+  return { positions, defenders, ball, step: Math.max(0, step) };
 }
 
 // The preview and downloaded animation use the same drawing and timing.
