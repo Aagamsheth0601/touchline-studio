@@ -33,6 +33,7 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - [x] Personalize names and shirt numbers, replay, scrub, and download an overhead GIF.
 - [x] Verify the replay and actual download with Playwright at the mobile, tablet, and desktop layout checkpoint.
 - [x] Expand the library to four sourced 5v5 plays from one diamond, with separate GIFs and noninteractive Upcoming labels.
+- [x] Apply the charcoal and red theme and draw the glass pitch finish in the shared preview and GIF renderer.
 - [ ] Review spacing, timing, and assignments with a 5v5 team on a pitch.
 
 ### Playbook navigation in Playwright
@@ -40,6 +41,12 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - Symptom: the first layout check tried to measure the selector before React rendered it.
 - Cause: clicking the home-page link initiated navigation before the playbook was ready.
 - Fix: wait for the playbook heading before checking viewport widths.
+
+### Repeated GIF downloads in Playwright
+
+- Symptom: copying the original download filename picked up an older design.
+- Cause: Playwright adds a numeric suffix when a download filename already exists.
+- Fix: select the latest suffixed file and verify the sample's frame count before sharing.
 
 ### Windows sandbox networking and filesystem access
 

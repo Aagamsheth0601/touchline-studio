@@ -16,7 +16,7 @@ export async function makePlayGif(play, lineup) {
     if (time % 400 === 0) await new Promise(resolve => setTimeout(resolve, 0));
     drawPlay(context, play, time, lineup);
     const { data } = context.getImageData(0, 0, width, height);
-    const palette = quantize(data, 128);
+    const palette = quantize(data, 256);
     const index = applyPalette(data, palette);
     gif.writeFrame(index, width, height, {
       palette,
