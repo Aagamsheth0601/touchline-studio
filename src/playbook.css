@@ -1,5 +1,9 @@
 .playbook canvas { display: block; width: 100%; height: auto; }
 .playbook .game-heading { margin-bottom: 24px; }
+.upcoming-formats { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0; list-style: none; color: #b8c7bd; }
+.playbook-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.playbook-selector button { min-width: 0; text-align: left; }
+.playbook-selector button small { line-height: 1.4; }
 .playbook .game-layout { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
 .playbook-controls { padding: 12px 20px 16px; }
 .playbook-controls input[type="range"] { width: 100%; accent-color: #dcef9e; }
@@ -20,4 +24,5 @@
 .playbook-notes a { color: #dcef9e; text-decoration: underline; }
 @media (max-width: 760px) {
   .playbook .game-layout { grid-template-columns: minmax(0, 1fr); }
+  .playbook .game-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
 }

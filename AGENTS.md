@@ -32,6 +32,14 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - [x] Author the give-and-go timeline with two teams and a coaching source.
 - [x] Personalize names and shirt numbers, replay, scrub, and download an overhead GIF.
 - [x] Verify the replay and actual download with Playwright at the mobile, tablet, and desktop layout checkpoint.
+- [x] Expand the library to four sourced 5v5 plays from one diamond, with separate GIFs and noninteractive Upcoming labels.
+- [ ] Review spacing, timing, and assignments with a 5v5 team on a pitch.
+
+### Playbook navigation in Playwright
+
+- Symptom: the first layout check tried to measure the selector before React rendered it.
+- Cause: clicking the home-page link initiated navigation before the playbook was ready.
+- Fix: wait for the playbook heading before checking viewport widths.
 
 ### Windows sandbox networking and filesystem access
 

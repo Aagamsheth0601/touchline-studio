@@ -1,7 +1,9 @@
 import { applyPalette, GIFEncoder, quantize } from "gifenc";
-import { drawPlay, duration, height, width } from "./giveAndGo.js";
+import { drawPlay, height, width } from "./playbookPitch.js";
+import { playDuration } from "./playbookPlays.js";
 
-export async function makePlayGif(lineup) {
+export async function makePlayGif(play, lineup) {
+  const duration = playDuration(play);
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -12,7 +14,7 @@ export async function makePlayGif(lineup) {
   // Render offscreen, sampling the same play the viewer sees at 10 FPS.
   for (let time = 0; time <= duration; time += 100) {
     if (time % 400 === 0) await new Promise(resolve => setTimeout(resolve, 0));
-    drawPlay(context, time, lineup);
+    drawPlay(context, play, time, lineup);
     const { data } = context.getImageData(0, 0, width, height);
     const palette = quantize(data, 128);
     const index = applyPalette(data, palette);

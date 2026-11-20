@@ -4,7 +4,7 @@ An interactive football decision game and 3D lineup editor built with React and 
 
 [Live site](https://fut-studio.netlify.app/) · [Editor](https://fut-studio.netlify.app/?mode=editor)
 
-Open `?mode=playbook` for the 5v5 give-and-go. Add names and shirt numbers, replay the move, or download the overhead animation as a GIF. The browser renders and exports the same authored play without a login or backend call.
+Open `?mode=playbook` for four 5v5 attacks starting from a 1–2–1 diamond plus goalkeeper. Add names and shirt numbers, replay a move, or download it as a GIF. The animations adapt FIFA Training Centre coaching patterns. Each play links its source and is marked as pending on-pitch review.
 
 The milestone sections below record development history; later sections supersede earlier limitations.
 
