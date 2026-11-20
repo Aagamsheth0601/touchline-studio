@@ -2,9 +2,11 @@
 
 An interactive football decision game and 3D lineup editor built with React and Three.js. Play two authored scenarios, explore sourced coaching notes, ask replay questions, or open the lineup editor.
 
-[Live site](https://fut-studio.netlify.app/) · [Editor](https://fut-studio.netlify.app/?mode=editor)
+[Live site](https://fut-studio.netlify.app/) · [5v5 playbook](https://fut-studio.netlify.app/?mode=playbook)
 
 Open `?mode=playbook` for four 5v5 attacks starting from a 1–2–1 diamond plus goalkeeper. Add names and shirt numbers, replay a move, or download it as a GIF. The animations adapt FIFA Training Centre coaching patterns. Each play links its source and is marked as pending on-pitch review.
+
+The playbook replaces the old lineup editor at `?mode=editor`. The coaching game remains on the homepage with a fixed overhead pitch.
 
 The milestone sections below record development history; later sections supersede earlier limitations.
 

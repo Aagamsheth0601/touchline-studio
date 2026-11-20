@@ -18,7 +18,6 @@ function ScenarioGame({scenario,onScenario,seen,onExplored}){
   const [progress,setProgress]=useState(0);
   const [playing,setPlaying]=useState(false);
 
-  const [view,setView]=useState('top');
   const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(()=>{
     if(!playing) return;
@@ -45,8 +44,8 @@ function ScenarioGame({scenario,onScenario,seen,onExplored}){
       <div className="game-heading"><div><p className="eyebrow">READ THE GAME / SCENARIO 0{scenarios.indexOf(scenario)+1}</p><h1>{scenario.title}</h1><p>{scenario.prompt}</p></div><span className="scenario-tag">ONE MOMENT. TWO CHOICES.</span></div>
       <div className="game-layout">
         <section className="game-field" aria-label="Scenario pitch">
-          <div className="field-top"><span>ATTACKING ↑</span><div>{['top','3d'].map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==='3d'?'3D':'Overhead'}</button>)}</div></div>
-          <div className="game-pitch"><Pitch players={players} selected={choice?options[choice].selected:4} onSelect={()=>{}} view={view} format={6} resetKey={0} zoom={1.3} moveMode={false} tactics={{ball:start.ball,arrows:[]}} preview={preview}/></div>
+          <div className="field-top"><span>ATTACKING ↑</span></div>
+          <div className="game-pitch"><Pitch players={players} selected={choice?options[choice].selected:4} onSelect={()=>{}} format={6} zoom={1.3} moveMode={false} tactics={{ball:start.ball,arrows:[]}} preview={preview}/></div>
           <div className="pitch-status" aria-live="polite">{finished ? "Move complete. Explore the explanation below or alongside the pitch." : choice ? (playing ? "Watch the ball and the blue defenders." : "Paused") : "You are 4. Choose your move below or alongside the pitch."}</div><div className="field-legend"><span><i/>Your team · orange</span><span><i className="opponent"/>Defenders · blue</span><span>Ball · white</span></div>
         </section>
         <section className="decision-card" aria-label="Your decision">

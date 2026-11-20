@@ -1,16 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { interpolatePoint } from "./playback.js";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // Three.js owns drawing and the camera. React remains the source of truth for players.
 export default function Pitch({
   players,
   selected,
   onSelect,
-  view,
   format,
-  resetKey,
   zoom = 1,
   moveMode,
   onMove,
@@ -28,7 +25,7 @@ export default function Pitch({
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
       setError(
-        "3D could not start on this device. You can still select players from the team list. Try a browser with WebGL enabled.",
+        "The scenario pitch could not start. Try a browser with WebGL enabled.",
       );
       return;
     }
@@ -37,18 +34,14 @@ export default function Pitch({
     el.appendChild(renderer.domElement);
     renderer.domElement.setAttribute(
       "aria-label",
-      "Interactive football pitch. Use the player list to select players with a keyboard.",
+      "Overhead football pitch showing the coaching scenario.",
     );
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 250);
     camera.zoom = zoom;
     camera.updateProjectionMatrix();
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.enablePan = false;
-    controls.minDistance = 40;
-    controls.maxDistance = 110;
-    controls.maxPolarAngle = Math.PI / 2.35;
+    camera.position.set(0, 76, 0.01);
+    camera.lookAt(0, 0, 0);
     scene.add(new THREE.HemisphereLight(0xffffff, 0x182b23, 2.6));
     const light = new THREE.DirectionalLight(0xffffff, 3);
     light.position.set(-20, 40, 10);
@@ -251,13 +244,6 @@ export default function Pitch({
       }
     };
     const resetDraft = () => {startPoint=null;drawTactics();};
-    const setCamera = (mode) => {
-      camera.position.set(...(mode === "top" ? [0, 76, 0.01] : [35, 48, 51]));
-      camera.lookAt(0, 0, 0);
-      controls.target.set(0, 0, 0);
-      controls.enableRotate = mode !== "top";
-      controls.update();
-    };
     const resize = () => {
       camera.aspect = el.clientWidth / el.clientHeight;
       camera.fov = THREE.MathUtils.radToDeg(
@@ -348,15 +334,13 @@ export default function Pitch({
     renderer.domElement.addEventListener("webglcontextlost", contextLost);
     renderer.domElement.addEventListener("pointermove", pointerMove);
     renderer.domElement.addEventListener("pointercancel", pointerCancel);
-    sceneApi.current = { updatePlayers, setCamera, field, controls, drawTactics, resetDraft };
+    sceneApi.current = { updatePlayers, field, drawTactics, resetDraft };
     drawTactics();
     updatePlayers();
-    setCamera("3d");
     resize();
     let frame, wasPreview = false;
     const render = () => {
       frame = requestAnimationFrame(render);
-      controls.update();
       const preview = latest.current.preview;
       if (preview) {
         markers.children.forEach(group => {
@@ -388,7 +372,6 @@ export default function Pitch({
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      controls.dispose();
       renderer.domElement.removeEventListener("pointermove", pointerMove);
       renderer.domElement.removeEventListener("pointercancel", pointerCancel);
       renderer.domElement.removeEventListener("pointerdown", pointerDown);
@@ -403,14 +386,8 @@ export default function Pitch({
   }, []);
   useEffect(() => { sceneApi.current?.resetDraft(); }, [tool, moveMode, format, tactics]);
   useEffect(() => {
-    if(sceneApi.current) sceneApi.current.controls.enabled = !moveMode;
-  }, [moveMode]);
-  useEffect(() => {
     sceneApi.current?.updatePlayers();
   }, [players, selected]);
-  useEffect(() => {
-    sceneApi.current?.setCamera(view);
-  }, [view, resetKey]);
   useEffect(() => {
     if (sceneApi.current)
       sceneApi.current.field.scale.z = format === 11 ? 1 : 0.85;
