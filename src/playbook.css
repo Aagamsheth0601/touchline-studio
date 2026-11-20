@@ -1,16 +1,4 @@
-.decision-game.playbook {
-  --studio-text: #f7f8f2;
-  --studio-muted: #c4c7bf;
-  --studio-rose: #ecff38;
-  --studio-border: #53564b;
-  --studio-glass: linear-gradient(145deg, #ffffff0d, transparent 62%), #191b1b;
-  --studio-control: linear-gradient(145deg, #282b28, #1c1e1d);
-  --studio-active: linear-gradient(135deg, #373d1b, #22251c);
-  background: radial-gradient(ellipse at 12% 0%, #232718, transparent 45%), #101111;
-}
-.playbook .studio-header { background: #151715e8; }
-.playbook .studio-header .brand-symbol { color: #151711; }
-.playbook .game-heading h1 { color: var(--studio-rose); }
+.playbook .game-heading h1 { color: var(--studio-accent); }
 .playbook canvas { display: block; width: 100%; height: auto; }
 .playbook .game-heading { margin-bottom: 24px; }
 .upcoming-formats { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0; list-style: none; color: var(--studio-muted); }
@@ -19,12 +7,12 @@
 .playbook .playbook-selector button small { line-height: 1.4; color: var(--studio-muted); }
 .playbook .game-layout { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
 .playbook-controls { padding: 12px 20px 16px; }
-.playbook-controls input[type="range"] { width: 100%; accent-color: var(--studio-rose); }
+.playbook-controls input[type="range"] { width: 100%; accent-color: var(--studio-accent); }
 .playbook-controls .game-controls { margin: 8px 0; }
-.playbook-controls .game-controls button { background: var(--studio-rose); color: #151711; border-color: var(--studio-rose); font-weight: 700; }
+.playbook-controls .game-controls button { background: var(--studio-accent); color: #151711; border-color: var(--studio-accent); font-weight: 700; }
 .playbook-controls .game-controls button:hover { background: #f4ff91; }
 .playbook-controls .game-controls .download-play { background: var(--studio-control); color: var(--studio-text); border-color: var(--studio-border); }
-.playbook-controls .game-controls .download-play:hover { background: var(--studio-active); border-color: var(--studio-rose); }
+.playbook-controls .game-controls .download-play:hover { background: var(--studio-active); border-color: var(--studio-accent); }
 .playbook-controls button:disabled { opacity: .65; cursor: wait; }
 .playbook-status { margin: 8px 0 0; color: var(--studio-muted); }
 .playbook-controls [role="alert"] { color: #ffb496; }
@@ -36,7 +24,7 @@
   font: inherit; color: var(--studio-text); background: #171918; border: 1px solid var(--studio-border); border-radius: 8px;
 }
 .playbook-notes { margin-top: 24px; }
-.playbook-notes a { color: var(--studio-rose); text-decoration: underline; }
+.playbook-notes a { color: var(--studio-accent); text-decoration: underline; }
 @media (max-width: 760px) {
   .playbook .game-layout { grid-template-columns: minmax(0, 1fr); }
   .playbook .game-heading { align-items: flex-start; flex-direction: column; gap: 12px; }

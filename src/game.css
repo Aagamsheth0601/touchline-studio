@@ -1,22 +1,21 @@
 .decision-game {
-  --studio-text: #fff5f7;
-  --studio-muted: #e1d1d7;
-  --studio-rose: #ffb0b9;
-  --studio-border: #80616f;
-  --studio-glass: linear-gradient(145deg, #ffffff15, #ffffff06), #3b303ba8;
-  --studio-control: linear-gradient(145deg, #614a58, #483b48);
-  --studio-active: linear-gradient(135deg, #995366, #723d53);
+  --studio-text: #f7f8f2;
+  --studio-muted: #c4c7bf;
+  --studio-accent: #ecff38;
+  --studio-border: #53564b;
+  --studio-glass: linear-gradient(145deg, #ffffff0d, #ffffff06), #191b1b;
+  --studio-control: linear-gradient(145deg, #282b28, #1c1e1d);
+  --studio-active: linear-gradient(135deg, #373d1b, #22251c);
   min-height: 100vh;
   color: var(--studio-text);
-  background: radial-gradient(ellipse at 12% 0%, #684253 0%, transparent 49%),
-    radial-gradient(ellipse at 100% 24%, #4c4359 0%, transparent 55%), #2b2630;
+  background: radial-gradient(ellipse at 12% 0%, #232718, transparent 45%), #101111;
 }
 .studio-header {
-  background: #352b37b8;
+  background: #151715e8;
   border-bottom-color: var(--studio-border);
   backdrop-filter: blur(16px);
 }
-.studio-header .brand-symbol { background: var(--studio-rose); color: #321d29; }
+.studio-header .brand-symbol { background: var(--studio-accent); color: #151711; }
 .studio-header .brand-small { color: var(--studio-muted); }
 .studio-nav { display: flex; align-items: center; gap: 6px; }
 .studio-nav a {
@@ -24,9 +23,9 @@
   padding: 0 11px; border: 1px solid transparent; border-radius: 9px;
   color: var(--studio-text); font-size: 13px; text-decoration: none; white-space: nowrap;
 }
-.studio-nav a[aria-current="page"] { background: var(--studio-active); border-color: var(--studio-rose); }
-.studio-nav a:hover { border-color: var(--studio-rose); }
-.decision-game :focus-visible { outline: 2px solid var(--studio-rose); outline-offset: 3px; }
+.studio-nav a[aria-current="page"] { background: var(--studio-active); border-color: var(--studio-accent); }
+.studio-nav a:hover { border-color: var(--studio-accent); }
+.decision-game :focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 3px; }
 .studio-visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
@@ -39,14 +38,14 @@
 .game-heading {display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}
 .game-heading h1 {font-size:clamp(44px,6vw,76px);margin:6px 0 12px;line-height:1;font-family:'Barlow Condensed',sans-serif}
 .game-heading p:not(.eyebrow) {color:var(--studio-muted);line-height:1.6;margin:0}
-.scenario-tag {font-size:11px;letter-spacing:2px;color:var(--studio-rose);border:1px solid var(--studio-border);border-radius:30px;padding:12px;white-space:nowrap}
+.scenario-tag {font-size:11px;letter-spacing:2px;color:var(--studio-accent);border:1px solid var(--studio-border);border-radius:30px;padding:12px;white-space:nowrap}
 .game-layout {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:24px;align-items:start}
 .game-field {overflow:hidden;border:1px solid var(--studio-border);border-radius:20px;background:var(--studio-glass)}
 .field-top,.field-legend {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;font-size:11px;letter-spacing:1px;color:var(--studio-muted)}
 .field-top div {display:flex;gap:6px}
 .decision-game button {border:1px solid var(--studio-border);background:var(--studio-control);border-radius:9px;padding:10px 14px;min-height:44px}
-.decision-game button:hover {border-color:var(--studio-rose);background:var(--studio-active)}
-.decision-game button[aria-pressed=true] {background:var(--studio-active);color:var(--studio-text);border-color:var(--studio-rose);box-shadow:inset 0 1px #ffc4cb45}
+.decision-game button:hover {border-color:var(--studio-accent);background:var(--studio-active)}
+.decision-game button[aria-pressed=true] {background:var(--studio-active);color:var(--studio-text);border-color:var(--studio-accent);box-shadow:inset 0 1px #ecff3845}
 .game-pitch {height:510px;position:relative}
 .game-pitch .pitch-host {height:100%;min-height:0}
 .field-legend {flex-wrap:wrap;font-size:11px;letter-spacing:0;border-top:1px solid var(--studio-border)}
@@ -55,26 +54,26 @@
 .decision-card {padding:28px;background:var(--studio-glass);border:1px solid var(--studio-border);border-radius:20px}
 .decision-card h2 {font-size:32px;line-height:1.12;margin:12px 0 18px;font-family:'Barlow Condensed',sans-serif}
 .decision-card p {font-size:14px;line-height:1.7;color:var(--studio-muted)}
-.decision-card .eyebrow {font-size:11px;color:var(--studio-rose)}
+.decision-card .eyebrow {font-size:11px;color:var(--studio-accent)}
 .game-instruction {color:var(--studio-text)!important}
 .pass-choices {display:grid;gap:12px;margin:24px 0}
 .pass-choices button {display:flex;align-items:center;gap:14px;text-align:left;padding:18px}
-.choice-number {font-size:30px;font-family:'Barlow Condensed';color:var(--studio-rose)}
+.choice-number {font-size:30px;font-family:'Barlow Condensed';color:var(--studio-accent)}
 .pass-choices strong,.pass-choices small {display:block}
 .pass-choices small {font-size:12px;line-height:1.6;color:var(--studio-muted);margin-top:5px}
 .game-controls {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.game-controls .alternative {background:var(--studio-rose);color:#30202a;width:100%;font-weight:700}
+.game-controls .alternative {background:var(--studio-accent);color:#151711;width:100%;font-weight:700}
 .explanation h3 {font-size:13px;color:var(--studio-text);margin:22px 0 4px}
 .explanation p {margin:0}
-.decision-card progress {width:100%;height:6px;accent-color:var(--studio-rose)}
+.decision-card progress {width:100%;height:6px;accent-color:var(--studio-accent)}
 .motion-option {display:flex;gap:8px;align-items:center;font-size:12px;color:var(--studio-muted);margin-top:24px;line-height:1.5}
-.scenario-progress {border-top:1px solid var(--studio-border);margin-top:22px;padding-top:18px;font-size:12px;color:var(--studio-rose)}
+.scenario-progress {border-top:1px solid var(--studio-border);margin-top:22px;padding-top:18px;font-size:12px;color:var(--studio-accent)}
 .authored-note {font-size:12px;line-height:1.7;color:var(--studio-muted);max-width:850px;margin:24px 0}
 .game-field,.decision-card,.coaching-library {backdrop-filter:blur(14px)}
 @media(max-width:850px){.game-main{padding:24px}.game-layout{grid-template-columns:1fr}.game-pitch{height:460px}.scenario-tag{display:none}.decision-card{padding:24px}}
 @media(max-width:480px){.decision-game header{padding:0 16px;height:68px;gap:8px}.decision-game .brand{font-size:22px;gap:6px}.decision-game .brand-small{display:none}.game-main{padding:20px 14px}.game-heading{margin-bottom:20px}.game-pitch{height:365px}.field-top,.field-legend{padding:10px 12px}.decision-card{padding:20px}.game-layout{gap:16px}}
-.decision-game .pitch-name {padding:3px 6px;min-height:0;font-size:11px;border-radius:4px;pointer-events:none;background:#332832ee;border:1px solid var(--studio-border)}
-.pitch-status {font-size:12px;color:var(--studio-rose);padding:12px 16px;border-top:1px solid var(--studio-border);line-height:1.5}
+.decision-game .pitch-name {padding:3px 6px;min-height:0;font-size:11px;border-radius:4px;pointer-events:none;background:#191b1bee;border:1px solid var(--studio-border)}
+.pitch-status {font-size:12px;color:var(--studio-accent);padding:12px 16px;border-top:1px solid var(--studio-border);line-height:1.5}
 .game-field {scroll-margin-top:12px}
 .scenario-selector {display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
 .scenario-selector button {text-align:left;flex:1;min-width:220px;padding:14px 18px}
@@ -85,22 +84,22 @@
 .coaching-library p {line-height:1.7;color:var(--studio-muted);font-size:14px;max-width:850px}
 .coaching-library label {display:block;font-size:13px;margin:20px 0 10px}
 .search-row {display:flex;gap:10px}
-.search-row input {min-width:0;flex:1;padding:12px;border:1px solid var(--studio-border);border-radius:8px;background:#302832;color:var(--studio-text);font:inherit}
-.search-row button {background:var(--studio-rose);color:#30202a;font-weight:700}
+.search-row input {min-width:0;flex:1;padding:12px;border:1px solid var(--studio-border);border-radius:8px;background:#171918;color:var(--studio-text);font:inherit}
+.search-row button {background:var(--studio-accent);color:#151711;font-weight:700}
 .search-row button:disabled {opacity:.6;cursor:wait}
 .search-examples {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center;font-size:12px}
 .search-examples button {font-size:12px;text-align:left}
 .note-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}
-.note-results article {padding:20px;background:#392e3a;border:1px solid var(--studio-border);border-radius:12px}
+.note-results article {padding:20px;background:#222522;border:1px solid var(--studio-border);border-radius:12px}
 .note-results h3 {line-height:1.4;font-size:18px}
-.note-topic {font-size:11px;color:var(--studio-rose);text-transform:uppercase;letter-spacing:1px}
+.note-topic {font-size:11px;color:var(--studio-accent);text-transform:uppercase;letter-spacing:1px}
 .note-results small,.library-disclosure {color:var(--studio-muted);font-size:12px;line-height:1.7;display:block}
 .note-results details {margin-top:14px;font-size:12px}
 .search-error {color:#ffc3a8!important}
 @media(max-width:480px){.coaching-library{padding:20px}.search-row{flex-direction:column}.search-row input{width:100%}}
 
-.note-source {display:block;margin-top:10px;color:var(--studio-rose);font-size:13px;line-height:1.6;overflow-wrap:anywhere;text-underline-offset:3px}
-.decision-answer {margin:20px 0;padding:20px;border:1px solid var(--studio-border);border-radius:12px;background:#392e3a}
+.note-source {display:block;margin-top:10px;color:var(--studio-accent);font-size:13px;line-height:1.6;overflow-wrap:anywhere;text-underline-offset:3px}
+.decision-answer {margin:20px 0;padding:20px;border:1px solid var(--studio-border);border-radius:12px;background:#222522}
 .decision-answer > p {white-space:pre-wrap;overflow-wrap:anywhere}
 .decision-answer h3 {margin-top:0}
 .decision-answer h4 {margin-bottom:12px}

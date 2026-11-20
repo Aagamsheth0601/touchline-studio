@@ -56,6 +56,12 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - Cause: Playwright adds a numeric suffix when a download filename already exists.
 - Fix: select the latest suffixed file and verify the sample's frame count before sharing.
 
+### Shared palette background
+
+- Symptom: the initial palette edit left an incomplete background declaration.
+- Cause: a text replacement removed part of the old gradient.
+- Fix: write the shared gradient as one complete declaration and check the computed background on both pages.
+
 ### Windows sandbox networking and filesystem access
 
 - Symptom: npm reported ENOTFOUND, GitHub authentication appeared invalid, and Vite reported EPERM on realpath.
