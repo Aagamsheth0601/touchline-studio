@@ -1,0 +1,23 @@
+.playbook canvas { display: block; width: 100%; height: auto; }
+.playbook .game-heading { margin-bottom: 24px; }
+.playbook .game-layout { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
+.playbook-controls { padding: 12px 20px 16px; }
+.playbook-controls input[type="range"] { width: 100%; accent-color: #dcef9e; }
+.playbook-controls .game-controls { margin: 8px 0; }
+.playbook-controls .download-play { background: #dcef9e; color: #13231a; font-weight: 700; }
+.playbook-controls .download-play:hover { background: #ecf8c6; }
+.playbook-controls button:disabled { opacity: .65; cursor: wait; }
+.playbook-status { margin: 8px 0 0; color: #c4d5c4; }
+.playbook-controls [role="alert"] { color: #ffb496; }
+.playbook-team h2, .playbook-notes h2 { margin-top: 0; }
+.playbook-player { display: grid; grid-template-columns: minmax(0, 1fr) 68px; gap: 12px; margin-top: 12px; }
+.playbook-player label { display: grid; gap: 5px; font-size: 14px; }
+.playbook-player input, .playbook-player select {
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px;
+  font: inherit; color: #f4f8ed; background: #101b16; border: 1px solid #607461; border-radius: 8px;
+}
+.playbook-notes { margin-top: 24px; }
+.playbook-notes a { color: #dcef9e; text-decoration: underline; }
+@media (max-width: 760px) {
+  .playbook .game-layout { grid-template-columns: minmax(0, 1fr); }
+}

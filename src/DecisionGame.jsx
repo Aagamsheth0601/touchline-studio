@@ -39,7 +39,7 @@ function ScenarioGame({scenario,onScenario,seen,onExplored}){
   const finished=choice && progress===1;
   const preview={start:current,end:current,progress:0};
   return <div className="decision-game">
-    <header><a className="brand" href="./"><span className="brand-symbol">T</span>TOUCHLINE <span className="brand-small">STUDIO</span></a><a className="editor-link" href="?mode=editor">Lineup editor ↗</a></header>
+    <header><a className="brand" href="./"><span className="brand-symbol">T</span>TOUCHLINE <span className="brand-small">STUDIO</span></a><a className="editor-link" href="?mode=playbook">5v5 playbook ↗</a></header>
     <main className="game-main">
       <nav className="scenario-selector" aria-label="Choose a scenario">{scenarios.map((s,i)=><button key={s.id} aria-pressed={s.id===scenario.id} onClick={()=>onScenario(s.id)}><small>SCENARIO 0{i+1}</small><strong>{s.title}</strong></button>)}</nav>
       <div className="game-heading"><div><p className="eyebrow">READ THE GAME / SCENARIO 0{scenarios.indexOf(scenario)+1}</p><h1>{scenario.title}</h1><p>{scenario.prompt}</p></div><span className="scenario-tag">ONE MOMENT. TWO CHOICES.</span></div>

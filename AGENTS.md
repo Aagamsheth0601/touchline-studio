@@ -21,6 +21,18 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 
 ## Bug log / gotchas
 
+### Playbook preview timed out in Playwright
+
+- Symptom: the browser could not reach the sandboxed Vite preview.
+- Cause: restricted loopback sockets blocked browser access.
+- Fix: start Vite with approved loopback access and verify through Playwright on port 5174.
+
+## 5v5 playbook checkpoint
+
+- [x] Author the give-and-go timeline with two teams and a coaching source.
+- [x] Personalize names and shirt numbers, replay, scrub, and download an overhead GIF.
+- [x] Verify the replay and actual download with Playwright at the mobile, tablet, and desktop layout checkpoint.
+
 ### Windows sandbox networking and filesystem access
 
 - Symptom: npm reported ENOTFOUND, GitHub authentication appeared invalid, and Vite reported EPERM on realpath.
