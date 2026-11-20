@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import StudioHeader from "./StudioHeader.jsx";
 import { drawPlay, height, width } from "./playbookPitch.js";
 import { players, playDuration, playFrame, plays } from "./playbookPlays.js";
 import "./playbook.css";
@@ -9,9 +10,7 @@ export default function Playbook() {
     players.map(({ number }) => ({ number, name: "" })),
   );
   return <div className="decision-game playbook">
-    <header>
-      <a className="brand" href="./"><span className="brand-symbol">T</span>TOUCHLINE <span className="brand-small">STUDIO</span></a>
-    </header>
+    <StudioHeader section="playbook" />
     <main className="game-main">
       <div className="game-heading">
         <div>
@@ -148,7 +147,10 @@ function PlayReplay({ play, lineup, setLineup }) {
         <h2>When to use it</h2>
         <p>{play.instruction}</p>
         <p>Authored practice example. On-pitch review pending.</p>
-        <a href={play.source[0]}>FIFA Training Centre · {play.source[1]}</a>
+        <a href={play.source[0]} target="_blank" rel="noopener noreferrer">
+          FIFA Training Centre · {play.source[1]} <span aria-hidden="true">↗</span>
+          <span className="studio-visually-hidden"> (opens in a new tab)</span>
+        </a>
       </section>
   </>;
 }

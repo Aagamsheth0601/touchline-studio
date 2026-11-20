@@ -30,7 +30,7 @@ export default function Pitch({
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor("#111d19", 1);
+    renderer.setClearColor("#302832", 0);
     el.appendChild(renderer.domElement);
     renderer.domElement.setAttribute(
       "aria-label",

@@ -111,5 +111,9 @@ export function drawPlay(context, play, time, lineup) {
   context.fillStyle = "#fa8791";
   context.fillRect(28, 366, 3, 15);
   context.fillStyle = "#fcf5f6";
-  context.fillText(step, 42, 380, 570);
+  context.fillText(step, 42, 380, 415);
+  context.textAlign = "right";
+  context.font = "600 13px system-ui";
+  context.fillStyle = "#f6bdc7";
+  context.fillText("Powered by Fut Studio", 612, 380);
 }

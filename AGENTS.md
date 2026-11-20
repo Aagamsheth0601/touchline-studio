@@ -34,6 +34,7 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - [x] Verify the replay and actual download with Playwright at the mobile, tablet, and desktop layout checkpoint.
 - [x] Expand the library to four sourced 5v5 plays from one diamond, with separate GIFs and noninteractive Upcoming labels.
 - [x] Apply the charcoal and red theme and draw the glass pitch finish in the shared preview and GIF renderer.
+- [x] Share the lighter charcoal and rose theme, section navigation, and add the Fut Studio credit to exports.
 - [ ] Review spacing, timing, and assignments with a 5v5 team on a pitch.
 
 ### Playbook navigation in Playwright
@@ -41,6 +42,13 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - Symptom: the first layout check tried to measure the selector before React rendered it.
 - Cause: clicking the home-page link initiated navigation before the playbook was ready.
 - Fix: wait for the playbook heading before checking viewport widths.
+
+### Playbook source links and navigation
+
+- Symptom: FIFA sources replaced the playbook tab, and returning to Coaching required using the brand link.
+- Cause: the playbook source link used same-tab navigation and its header lacked a Coaching link.
+- Fix: open external sources in a new tab and share the Coaching and 5v5 playbook navigation across both screens.
+- Verification gotcha: the first layout script referenced a loop variable from browser JavaScript. Read the viewport width from `innerWidth` inside the browser.
 
 ### Repeated GIF downloads in Playwright
 
