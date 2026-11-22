@@ -29,6 +29,18 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 
 ## 5v5 playbook checkpoint
 
+### 6v6 prototype checklist
+
+- [x] One complete 2–1–2 attack in a development preview.
+- [x] Verify playback, pause, scrub, six roster fields, GIF download, and 390/768/1280 layouts.
+- [ ] Review the example with Aagam before authoring more plays.
+
+### Local preview server expired
+
+- Symptom: Playwright received connection refused on port 5174.
+- Cause: the previous preview process was no longer listening.
+- Fix: restart Vite on port 5174 and rerun the browser checks.
+
 - [x] Author the give-and-go timeline with two teams and a coaching source.
 - [x] Personalize names and shirt numbers, replay, scrub, and download an overhead GIF.
 - [x] Verify the replay and actual download with Playwright at the mobile, tablet, and desktop layout checkpoint.

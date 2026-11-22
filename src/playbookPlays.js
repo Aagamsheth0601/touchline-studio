@@ -83,6 +83,52 @@ export const plays = [
   },
 ];
 
+export const sixAsidePlay = {
+  id: "beat-the-press",
+  format: { size: 6, shape: "2–1–2" },
+  title: "Play out through the free side",
+  cue: "Both pressers shift toward the first pass.",
+  instruction: "The left back returns the ball to the keeper while the midfielder shows inside. Switch to the right back when the far side opens. The right forward carries and cuts it back to the left forward. If the switch closes, keep possession.",
+  source: [
+    "https://www.fifatrainingcentre.com/en/practice/elite-sessions/in-possession/gabriele-playing-out-from-the-back.php",
+    "Playing out from the back",
+  ],
+  players: [
+    { number: 1, role: "Goalkeeper", start: [70, 199] },
+    { number: 2, role: "Left back", start: [155, 115] },
+    { number: 3, role: "Right back", start: [155, 283] },
+    { number: 4, role: "Central midfielder", start: [280, 199] },
+    { number: 5, role: "Left forward", start: [400, 112] },
+    { number: 6, role: "Right forward", start: [400, 286] },
+  ],
+  opponentStart: [keeper, [215, 142], [238, 222], [360, 215], [470, 145], [470, 250]],
+  moves: {
+    3: [[850, [280, 199]], [2550, [230, 155]]],
+    4: [[3800, [400, 112]], [6500, [532, 190]]],
+    5: [[4300, [400, 286]], [5900, [545, 294]]],
+  },
+  defence: {
+    0: [[5100, keeper], [6500, [591, 236]], [7100, [599, 226]]],
+    1: [[1450, [169, 140]]],
+    2: [[2600, [211, 162]]],
+    3: [[3300, [360, 215]], [5100, [402, 251]]],
+    4: [[3900, [470, 145]], [5900, [494, 160]]],
+    5: [[4400, [470, 250]], [5800, [520, 265]]],
+  },
+  ball: [
+    [0, ballAt([70, 199]), "Start with the goalkeeper"],
+    [450, ballAt([70, 199])],
+    [1250, ballAt([155, 115]), "Draw the first presser"],
+    [1550, ballAt([155, 115]), "Return while the midfielder shows"],
+    [2300, ballAt([70, 199]), "Switch to the right back"],
+    [3350, ballAt([155, 283]), "Play forward on the free side"],
+    [4300, ballAt([400, 286]), "Carry down the right"],
+    [5900, ballAt([545, 294]), "Cut back to the arriving forward"],
+    [6500, ballAt([532, 190]), "Finish across the keeper"],
+    [7100, [620, 180], "Goal!"],
+  ],
+};
+
 export function playDuration(play) {
   return Math.ceil(play.ball.at(-1)[0] / 100) * 100 + 600;
 }
@@ -99,7 +145,7 @@ function sample(track, time) {
 }
 
 export function playFrame(play, time) {
-  const positions = players.map(({ start }, index) => sample([[0, start], ...(play.moves[index] || [])], time));
+  const positions = (play.players ?? players).map(({ start }, index) => sample([[0, start], ...(play.moves[index] || [])], time));
   const defenders = play.opponentStart.map((start, index) => sample([[0, start], ...(play.defence[index] || [])], time));
   const step = play.ball.findLast(([stamp, , caption]) => stamp <= time && caption)?.[2] ?? play.ball[0][2];
   return { positions, defenders, ball: sample(play.ball, time), step };

@@ -20,7 +20,8 @@ export function drawPlay(context, play, time, lineup) {
   context.textAlign = "right";
   context.font = "bold 14px system-ui";
   context.fillStyle = "#ecff38";
-  context.fillText("5v5 · 1–2–1  /  ATTACK →", 612, 35);
+  const { size = 5, shape = "1–2–1" } = play.format ?? {};
+  context.fillText(`${size}v${size} · ${shape}  /  ATTACK →`, 612, 35);
 
   // Draw the glass surface and grid into the exported artwork.
   context.fillStyle = "#101211";
@@ -110,7 +111,8 @@ export function drawPlay(context, play, time, lineup) {
   defenders.forEach((point, index) => marker(point, index + 1, "#83beee"));
   positions.forEach((point, index) => {
     const player = lineup[index];
-    const name = player.name.trim() || (index === 2 || index === 3 ? players[index].role : "");
+    const role = (play.players ?? players)[index].role;
+    const name = player.name.trim() || (index === 2 || index === 3 ? role : "");
     marker(point, player.number, "#ecff38", name);
   });
   context.beginPath();

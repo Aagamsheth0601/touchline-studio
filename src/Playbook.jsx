@@ -1,39 +1,43 @@
 import React, { useEffect, useRef, useState } from "react";
 import StudioHeader from "./StudioHeader.jsx";
 import { drawPlay, height, width } from "./playbookPitch.js";
-import { players, playDuration, playFrame, plays } from "./playbookPlays.js";
+import { players, playDuration, playFrame, plays, sixAsidePlay } from "./playbookPlays.js";
 import "./playbook.css";
 
-export default function Playbook() {
-  const [play, setPlay] = useState(plays[0]);
+export default function Playbook({ previewSixAside = false }) {
+  const available = previewSixAside ? [sixAsidePlay] : plays;
+  const [play, setPlay] = useState(available[0]);
+  const roster = play.players ?? players;
+  const size = play.format?.size ?? 5;
+  const shape = play.format?.shape ?? "1–2–1";
   const [lineup, setLineup] = useState(() =>
-    players.map(({ number }) => ({ number, name: "" })),
+    roster.map(({ number }) => ({ number, name: "" })),
   );
   return <div className="decision-game playbook">
     <StudioHeader section="playbook" />
     <main className="game-main">
       <div className="game-heading">
         <div>
-          <h1>5v5 playbook</h1>
-          <p>Starting shape · 1–2–1 plus goalkeeper</p>
+          <h1>{size}v{size} playbook</h1>
+          <p>Starting shape · {shape} plus goalkeeper</p>
         </div>
         <ul className="upcoming-formats" aria-label="Upcoming formats">
-          <li>6v6 · Upcoming</li>
+          {!previewSixAside && <li>6v6 · Upcoming</li>}
           <li>11v11 · Upcoming</li>
         </ul>
       </div>
-      <nav className="scenario-selector playbook-selector" aria-label="Choose a 5v5 play">
-        {plays.map(option => <button key={option.id} type="button"
+      <nav className="scenario-selector playbook-selector" aria-label={`Choose a ${size}v${size} play`}>
+        {available.map(option => <button key={option.id} type="button"
           aria-pressed={play === option} onClick={() => setPlay(option)}>
           <strong>{option.title}</strong><small>{option.cue}</small>
         </button>)}
       </nav>
-      <PlayReplay key={play.id} play={play} lineup={lineup} setLineup={setLineup} />
+      <PlayReplay key={play.id} play={play} roster={roster} size={size} shape={shape} lineup={lineup} setLineup={setLineup} />
     </main>
   </div>;
 }
 
-function PlayReplay({ play, lineup, setLineup }) {
+function PlayReplay({ play, roster, size, shape, lineup, setLineup }) {
   const duration = playDuration(play);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -84,7 +88,7 @@ function PlayReplay({ play, lineup, setLineup }) {
       const url = URL.createObjectURL(gif);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `touchline-5v5-${play.id}.gif`;
+      link.download = `touchline-${size}v${size}-${play.id}.gif`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -101,7 +105,7 @@ function PlayReplay({ play, lineup, setLineup }) {
   return <>
       <div className="game-layout">
         <section className="game-field" aria-label="Play replay">
-          <canvas ref={canvas} width={width} height={height} role="img" aria-label={`Overhead replay of ${play.title} from a 1–2–1 formation`} />
+          <canvas ref={canvas} width={width} height={height} role="img" aria-label={`Overhead replay of ${play.title} from a ${shape} formation`} />
           {previewFailed && <p role="alert">The pitch preview is unavailable in this browser.</p>}
           <div className="field-legend"><span>Your team · Lime</span><span>Opponents · Blue</span><span>Ball · White</span></div>
           <div className="playbook-controls">
@@ -127,7 +131,7 @@ function PlayReplay({ play, lineup, setLineup }) {
         <aside className="decision-card playbook-team">
           <h2>Your team</h2>
           <p>Set names and shirt numbers for the replay and GIF.</p>
-          {players.map((player, index) => <div className="playbook-player" key={player.number}>
+          {roster.map((player, index) => <div className="playbook-player" key={player.number}>
             <label>{player.role}
               <input type="text" value={lineup[index].name} maxLength={20} placeholder="Name (optional)"
                 onChange={event => updatePlayer(index, { name: event.target.value })} />
