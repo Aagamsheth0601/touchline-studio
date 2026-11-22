@@ -6,8 +6,8 @@ import "./style.css";
 
 const mode = new URLSearchParams(window.location.search).get("mode");
 // Existing lineup-editor bookmarks open its replacement.
-const previewSixAside = import.meta.env.DEV && mode === "playbook-6v6";
-const isPlaybook = mode === "playbook" || mode === "editor" || previewSixAside;
+const sixAside = mode === "playbook-6v6";
+const isPlaybook = mode === "playbook" || mode === "editor" || sixAside;
 createRoot(document.getElementById("root")).render(
-  isPlaybook ? <Playbook previewSixAside={previewSixAside} /> : <DecisionGame />,
+  isPlaybook ? <Playbook sixAside={sixAside} /> : <DecisionGame />,
 );

@@ -7,7 +7,7 @@ export default function StudioHeader({ section }) {
     </a>
     <nav className="studio-nav" aria-label="Studio sections">
       <a href="./" aria-current={section === "coaching" ? "page" : undefined}>Coaching</a>
-      <a href="?mode=playbook" aria-current={section === "playbook" ? "page" : undefined}>5v5 playbook</a>
+      <a href="?mode=playbook" aria-current={section === "playbook" ? "page" : undefined}>Playbook</a>
     </nav>
   </header>;
 }
