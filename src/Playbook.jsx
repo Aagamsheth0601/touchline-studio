@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import StudioHeader from "./StudioHeader.jsx";
 import { drawPlay, height, width } from "./playbookPitch.js";
-import { players, playDuration, playFrame, plays, sixAsidePlay } from "./playbookPlays.js";
+import { players, playDuration, playFrame, plays, sixAsidePlays } from "./playbookPlays.js";
 import "./playbook.css";
 
 export default function Playbook({ previewSixAside = false }) {
-  const available = previewSixAside ? [sixAsidePlay] : plays;
+  const available = previewSixAside ? sixAsidePlays : plays;
   const [play, setPlay] = useState(available[0]);
   const roster = play.players ?? players;
   const size = play.format?.size ?? 5;
@@ -150,7 +150,7 @@ function PlayReplay({ play, roster, size, shape, lineup, setLineup }) {
       <section className="decision-card playbook-notes">
         <h2>When to use it</h2>
         <p>{play.instruction}</p>
-        <p>Authored practice example. On-pitch review pending.</p>
+        <p>Adapted from the FIFA Training Centre material below. This animation is for demonstration only. On-pitch review is pending.</p>
         <a href={play.source[0]} target="_blank" rel="noopener noreferrer">
           FIFA Training Centre · {play.source[1]} <span aria-hidden="true">↗</span>
           <span className="studio-visually-hidden"> (opens in a new tab)</span>

@@ -66,7 +66,7 @@ function ScenarioGame({scenario,onScenario,seen,onExplored}){
       </div>
       {finished && <DecisionQuestion key={choice} scenario={scenario} choice={choice}/>}
       <CoachingSearch />
-      <p className="authored-note">An authored practice situation. These are possible outcomes, not predictions. Off-ball players are omitted to focus on this decision; offside is assumed clear. No sign-in needed.</p>
+      <p className="authored-note">Touchline Studio created these scenarios for demonstration only. The coaching notes link to the FIFA Training Centre material behind the principles. The animated outcomes illustrate one possible result of each choice. Off-ball players are omitted and offside is assumed clear.</p>
     </main>
   </div>;
 }

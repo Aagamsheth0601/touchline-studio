@@ -33,7 +33,10 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 
 - [x] One complete 2–1–2 attack in a development preview.
 - [x] Verify playback, pause, scrub, six roster fields, GIF download, and 390/768/1280 layouts.
-- [ ] Review the example with Aagam before authoring more plays.
+- [x] Review the example with Aagam before authoring more plays.
+- [x] Add the overlap, switch, and counterattack examples and verify all four replays and GIFs.
+- [x] Add source attribution and demonstration-only wording to the playbook and Coaching.
+- [ ] Review the four-play 6v6 library before enabling it in production.
 
 ### Local preview server expired
 

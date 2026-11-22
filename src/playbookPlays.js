@@ -83,7 +83,7 @@ export const plays = [
   },
 ];
 
-export const sixAsidePlay = {
+const sixAsidePlay = {
   id: "beat-the-press",
   format: { size: 6, shape: "2–1–2" },
   title: "Play out through the free side",
@@ -128,6 +128,89 @@ export const sixAsidePlay = {
     [7100, [620, 180], "Goal!"],
   ],
 };
+
+export const sixAsidePlays = [
+  sixAsidePlay,
+  {
+    ...sixAsidePlay,
+    id: "overlap-cutback",
+    title: "Overlap and cut back",
+    cue: "The wide defender follows the left forward inside.",
+    instruction: "The left forward carries inside to draw the defender. Send the left back around the outside when the lane opens. The right forward checks toward the cutback while the right back covers.",
+    source: [fifa + "block-2/creating-chances-in-the-final-third.php", "Creating chances in the final third"],
+    opponentStart: [keeper, [220, 165], [319, 218], [423, 148], [485, 213], [481, 272]],
+    moves: {
+      1: [[900, [155, 115]], [2400, [330, 76]], [4050, [522, 89]]],
+      3: [[1450, [280, 199]], [3500, [321, 179]]],
+      4: [[1600, [400, 112]], [2600, [436, 153]]],
+      5: [[3100, [400, 286]], [4750, [518, 232]]],
+    },
+    defence: { 0: [[3600, keeper], [4700, [593, 172]]], 3: [[1550, [423, 148]], [2800, [460, 169]]] },
+    ball: [
+      [0, ballAt([155, 115]), "Find the left forward"],
+      [700, ballAt([155, 115])], [1600, ballAt([400, 112]), "Carry inside and draw the defender"],
+      [2600, ballAt([436, 153]), "Release the overlapping left back"],
+      [4050, ballAt([522, 89]), "Cut the ball back"],
+      [4750, ballAt([518, 232]), "Finish first time"],
+      [5400, [620, 215], "Goal!"],
+    ],
+  },
+  {
+    ...sixAsidePlay,
+    id: "switch-far-side",
+    title: "Switch to the far side",
+    cue: "A narrow block leaves the far forward free.",
+    instruction: "Show on the crowded right, then set the ball back to the midfielder. Switch diagonally to the left forward. The right forward attacks the far post while both backs hold behind the ball.",
+    source: [
+      "https://www.fifatrainingcentre.com/en/game/game-analysis/in-possession/switch-of-play.php",
+      "Switch of play",
+    ],
+    opponentStart: [keeper, [223, 256], [314, 272], [430, 248], [496, 235], [472, 295]],
+    moves: {
+      4: [[2600, [400, 112]], [3100, [446, 110]], [4000, [530, 107]]],
+      5: [[2260, [400, 286]], [4800, [550, 249]]],
+    },
+    defence: {
+      0: [[3350, keeper], [4550, [591, 161]]],
+      3: [[1600, [417, 272]], [4350, [479, 189]]],
+      4: [[2600, [496, 235]], [4600, [490, 142]]],
+    },
+    ball: [
+      [0, ballAt([155, 283]), "Show on the crowded right"],
+      [400, ballAt([155, 283])], [1400, ballAt([400, 286]), "Set back to the midfielder"],
+      [2260, ballAt([280, 199]), "Switch diagonally to the left"],
+      [3100, ballAt([446, 110]), "Attack the space out wide"],
+      [4000, ballAt([530, 107]), "Cross low to the far post"],
+      [4800, ballAt([550, 249]), "Finish from the far side"],
+      [5400, [620, 218], "Goal!"],
+    ],
+  },
+  {
+    ...sixAsidePlay,
+    id: "counter-after-regain",
+    title: "Counter after winning the ball",
+    cue: "The midfielder intercepts while the opposition is spread out.",
+    instruction: "The midfielder intercepts and releases the left forward early. The right forward runs on a separate line and collects the diagonal pass. The backs stay behind the ball to cover a turnover.",
+    source: [
+      "https://www.fifatrainingcentre.com/en/practice/talent-coach-programme/transition-to-attacking/15-1-6v6-plus-2-team-game-transitioning-through-the-wings.php",
+      "Transitioning through the wings",
+    ],
+    opponentStart: [keeper, [135, 145], [192, 244], [328, 254], [405, 204], [455, 268]],
+    moves: {
+      4: [[1150, [400, 112]], [1850, [437, 117]], [3250, [511, 128]]],
+      5: [[1600, [400, 286]], [4250, [537, 241]]],
+    },
+    defence: { 0: [[3050, keeper], [4300, [580, 164]]], 4: [[1150, [405, 204]], [3120, [468, 153]]] },
+    ball: [
+      [0, ballAt([328, 254]), "Read the opponent’s pass"],
+      [400, ballAt([328, 254])], [1100, ballAt([280, 199]), "Intercept and release the left forward"],
+      [1850, ballAt([437, 117]), "Carry before the defence recovers"],
+      [3250, ballAt([511, 128]), "Play across to the right forward"],
+      [4250, ballAt([537, 241]), "Finish across the keeper"],
+      [4900, [620, 211], "Goal!"],
+    ],
+  },
+];
 
 export function playDuration(play) {
   return Math.ceil(play.ball.at(-1)[0] / 100) * 100 + 600;
