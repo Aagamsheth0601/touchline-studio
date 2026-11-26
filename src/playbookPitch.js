@@ -88,16 +88,17 @@ export function drawPlay(context, play, time, lineup) {
   context.lineTo(611, 59);
   context.stroke();
 
+  const markerRadius = size === 11 ? 11 : 14;
   function marker([x, y], number, color, name) {
     context.lineWidth = 2;
     context.beginPath();
-    context.arc(x, y, 14, 0, Math.PI * 2);
+    context.arc(x, y, markerRadius, 0, Math.PI * 2);
     context.fillStyle = color;
     context.fill();
     context.strokeStyle = "#101b16";
     context.stroke();
     context.textAlign = "center";
-    context.font = "bold 15px system-ui";
+    context.font = size === 11 ? "bold 13px system-ui" : "bold 15px system-ui";
     context.fillStyle = "#101b16";
     context.fillText(number, x, y + 5);
     if (name) {
@@ -112,7 +113,7 @@ export function drawPlay(context, play, time, lineup) {
   positions.forEach((point, index) => {
     const player = lineup[index];
     const role = (play.players ?? players)[index].role;
-    const name = player.name.trim() || (index === 2 || index === 3 ? role : "");
+    const name = player.name.trim() || (size !== 11 && (index === 2 || index === 3) ? role : "");
     marker(point, player.number, "#ecff38", name);
   });
   context.beginPath();

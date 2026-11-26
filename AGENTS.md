@@ -29,6 +29,12 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 
 ## 5v5 playbook checkpoint
 
+### 11v11 prototype checklist
+
+- [x] Build and verify one 4–2–3–1 switch, overlap and cutback in the development preview.
+- [x] Check 11 roster slots, personalization, pause, scrub, goal, GIF and the three viewport widths.
+- [ ] Aagam tests the preview before authoring any additional 11v11 plays.
+
 ### 6v6 prototype checklist
 
 - [x] One complete 2–1–2 attack in a development preview.

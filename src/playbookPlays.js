@@ -212,6 +212,58 @@ export const sixAsidePlays = [
   },
 ];
 
+export const elevenAsidePlay = {
+  id: "switch-overlap-cutback",
+  format: { size: 11, shape: "4–2–3–1" },
+  title: "Switch, overlap and cut back",
+  cue: "The defence crowds your left and leaves your right winger free.",
+  instruction: "Use the two holding midfielders to move the ball away from pressure. The right winger moves inside after receiving and the right back overlaps. The striker runs toward the near post while the attacking midfielder arrives behind them for the cutback. The left back and centre-backs stay behind the ball.",
+  source: [
+    "https://www.fifatrainingcentre.com/en/game/game-analysis/in-possession/switch-of-play.php",
+    "Switch of play",
+  ],
+  players: [
+    { number: 1, role: "Goalkeeper", start: [65, 199] },
+    { number: 3, role: "Left back", start: [145, 87] },
+    { number: 4, role: "Left centre-back", start: [145, 154] },
+    { number: 5, role: "Right centre-back", start: [145, 237] },
+    { number: 2, role: "Right back", start: [145, 308] },
+    { number: 6, role: "Left holding midfielder", start: [254, 146] },
+    { number: 8, role: "Right holding midfielder", start: [254, 241] },
+    { number: 11, role: "Left winger", start: [367, 93] },
+    { number: 10, role: "Attacking midfielder", start: [367, 195] },
+    { number: 7, role: "Right winger", start: [367, 288] },
+    { number: 9, role: "Striker", start: [467, 195] },
+  ],
+  opponentStart: [
+    keeper, [516, 106], [520, 150], [517, 202], [510, 245],
+    [436, 105], [433, 152], [426, 233], [332, 129], [327, 200], [220, 179],
+  ],
+  moves: {
+    4: [[2000, [145, 308]], [4300, [375, 322]], [5900, [550, 312]]],
+    8: [[3650, [367, 195]], [6900, [519, 210]]],
+    9: [[3300, [367, 288]], [4350, [429, 259]]],
+    10: [[3400, [467, 195]], [6050, [567, 263]]],
+  },
+  defence: {
+    0: [[4700, keeper], [6400, [583, 237]], [7500, [598, 240]]],
+    3: [[3700, [517, 202]], [6050, [549, 241]]],
+    4: [[3100, [510, 245]], [4900, [475, 268]]],
+    7: [[2530, [426, 233]], [5000, [405, 234]]],
+    8: [[1300, [310, 111]], [2750, [285, 133]]],
+  },
+  ball: [
+    [0, ballAt([367, 93]), "Draw pressure on the left"],
+    [550, ballAt([367, 93])], [1450, ballAt([254, 146]), "Recycle through the holding midfielders"],
+    [2350, ballAt([254, 241]), "Switch to the right winger"],
+    [3300, ballAt([367, 288]), "Winger carries inside"],
+    [4350, ballAt([429, 259]), "Release the overlapping right back"],
+    [5900, ballAt([550, 312]), "Cut back behind the striker"],
+    [6900, ballAt([519, 210]), "The midfielder finishes"],
+    [7500, [620, 183], "Goal!"],
+  ],
+};
+
 export function playDuration(play) {
   return Math.ceil(play.ball.at(-1)[0] / 100) * 100 + 600;
 }
