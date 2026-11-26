@@ -212,7 +212,7 @@ export const sixAsidePlays = [
   },
 ];
 
-export const elevenAsidePlay = {
+const elevenAsidePlay = {
   id: "switch-overlap-cutback",
   format: { size: 11, shape: "4–2–3–1" },
   title: "Switch, overlap and cut back",
@@ -263,6 +263,110 @@ export const elevenAsidePlay = {
     [7500, [620, 183], "Goal!"],
   ],
 };
+
+export const elevenAsidePlays = [
+  elevenAsidePlay,
+  {
+    ...elevenAsidePlay,
+    id: "build-through-the-press",
+    title: "Build through the press",
+    cue: "A forward presses the keeper and a midfielder steps toward the centre-back.",
+    instruction: "The left holding midfielder drops to receive from the centre-back and sets the ball across to the right holding midfielder. Play forward once the attacking midfielder is free beyond the press. The striker times their run off the last defender.",
+    source: [
+      "https://www.fifatrainingcentre.com/en/practice/elite-sessions/in-possession/gabriele-playing-out-from-the-back.php",
+      "Playing out from the back",
+    ],
+    opponentStart: [
+      keeper, [510, 104], [502, 148], [503, 208], [499, 264],
+      [333, 112], [316, 152], [317, 253], [208, 114], [197, 205], [130, 191],
+    ],
+    moves: {
+      5: [[650, [254, 146]], [1950, [221, 142]]],
+      8: [[2550, [367, 195]], [3950, [405, 177]]],
+      10: [[3900, [467, 195]], [5300, [551, 167]]],
+    },
+    defence: {
+      0: [[4400, keeper], [5850, [590, 174]]],
+      3: [[3850, [503, 208]], [5200, [523, 221]]],
+      9: [[900, [197, 205]], [2050, [165, 183]]],
+      10: [[950, [95, 213]]],
+    },
+    ball: [
+      [0, ballAt([65, 199]), "Invite the first presser"],
+      [480, ballAt([65, 199])], [1250, ballAt([145, 154]), "Find the dropping midfielder"],
+      [1950, ballAt([221, 142]), "Set it across to the other holding midfielder"],
+      [2750, ballAt([254, 241]), "Play beyond the press"],
+      [3950, ballAt([405, 177]), "Release the striker behind the line"],
+      [5300, ballAt([551, 167]), "Finish across goal"],
+      [5950, [620, 216], "Goal!"],
+    ],
+  },
+  {
+    ...elevenAsidePlay,
+    id: "third-player-run",
+    title: "Find the third-player run",
+    cue: "A centre-back follows the striker as they drop toward the ball.",
+    instruction: "Play into the striker’s feet. The striker lays it off to the attacking midfielder, who can face goal. The left winger waits for the defender to step before running diagonally into the channel.",
+    source: [
+      "https://www.fifatrainingcentre.com/en/game/game-analysis/in-possession/third-player-combinations.php",
+      "Third-player combinations",
+    ],
+    opponentStart: [
+      keeper, [506, 102], [493, 156], [509, 223], [507, 272],
+      [438, 112], [390, 149], [419, 240], [331, 109], [320, 213], [218, 199],
+    ],
+    moves: {
+      7: [[1750, [367, 93]], [3350, [504, 119]], [4300, [551, 133]]],
+      8: [[900, [367, 195]], [2250, [407, 175]]],
+      10: [[450, [467, 195]], [1500, [438, 186]]],
+    },
+    defence: {
+      0: [[3200, keeper], [4600, [590, 160]]],
+      2: [[450, [493, 156]], [1800, [460, 174]]],
+      5: [[1800, [438, 112]], [3250, [466, 102]]],
+    },
+    ball: [
+      [0, ballAt([254, 146]), "Play into the dropping striker"],
+      [460, ballAt([254, 146])], [1500, ballAt([438, 186]), "Lay it off to the attacking midfielder"],
+      [2250, ballAt([407, 175]), "Find the winger’s diagonal run"],
+      [3350, ballAt([504, 119]), "Take the ball into shooting range"],
+      [4300, ballAt([551, 133]), "Finish across the keeper"],
+      [5000, [620, 216], "Goal!"],
+    ],
+  },
+  {
+    ...elevenAsidePlay,
+    id: "counter-through-the-wing",
+    title: "Counter through the wing",
+    cue: "Your holding midfielder intercepts while the opposition’s wide defender is high.",
+    instruction: "Release the right winger early into the space behind the advanced defender. The striker stays behind the ball until the winger can square it. The other holding midfielder stays central to cover another turnover.",
+    source: [
+      "https://www.fifatrainingcentre.com/en/practice/elite-sessions/transition-to-attacking/opening-space-on-the-counter-attack.php",
+      "Opening space on the counter-attack",
+    ],
+    opponentStart: [
+      keeper, [485, 96], [494, 163], [488, 246], [298, 302],
+      [372, 126], [327, 202], [310, 250], [220, 111], [175, 199], [203, 266],
+    ],
+    moves: {
+      9: [[900, [367, 288]], [2200, [485, 305]], [3550, [557, 297]]],
+      10: [[1900, [467, 195]], [4350, [525, 218]]],
+    },
+    defence: {
+      0: [[2850, keeper], [4200, [586, 246]]],
+      3: [[1100, [488, 246]], [3500, [510, 273]]],
+      4: [[1000, [298, 302]], [3500, [451, 302]]],
+    },
+    ball: [
+      [0, ballAt([327, 202]), "Read the opponent’s pass"],
+      [380, ballAt([327, 202])], [930, ballAt([254, 241]), "Intercept and release the right winger"],
+      [2200, ballAt([485, 305]), "Carry into the space behind"],
+      [3550, ballAt([557, 297]), "Square to the arriving striker"],
+      [4350, ballAt([525, 218]), "Finish first time"],
+      [5000, [620, 181], "Goal!"],
+    ],
+  },
+];
 
 export function playDuration(play) {
   return Math.ceil(play.ball.at(-1)[0] / 100) * 100 + 600;

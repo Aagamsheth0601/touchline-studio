@@ -33,7 +33,9 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 
 - [x] Build and verify one 4–2–3–1 switch, overlap and cutback in the development preview.
 - [x] Check 11 roster slots, personalization, pause, scrub, goal, GIF and the three viewport widths.
-- [ ] Aagam tests the preview before authoring any additional 11v11 plays.
+- [x] Aagam reviewed and approved the first preview before authoring more plays.
+- [x] Add three sourced 4–2–3–1 attacks and verify all four replays and GIFs.
+- [ ] Review the complete library before enabling 11v11 in production.
 
 ### 6v6 prototype checklist
 

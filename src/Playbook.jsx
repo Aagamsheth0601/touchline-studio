@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import StudioHeader from "./StudioHeader.jsx";
 import { drawPlay, height, width } from "./playbookPitch.js";
-import { elevenAsidePlay, players, playDuration, playFrame, plays, sixAsidePlays } from "./playbookPlays.js";
+import { elevenAsidePlays, players, playDuration, playFrame, plays, sixAsidePlays } from "./playbookPlays.js";
 import "./playbook.css";
 
 export default function Playbook({ sixAside = false, elevenAsidePreview = false }) {
-  const available = elevenAsidePreview ? [elevenAsidePlay] : sixAside ? sixAsidePlays : plays;
+  const available = elevenAsidePreview ? elevenAsidePlays : sixAside ? sixAsidePlays : plays;
   const [play, setPlay] = useState(available[0]);
   const roster = play.players ?? players;
   const size = play.format?.size ?? 5;
