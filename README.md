@@ -6,7 +6,7 @@ An interactive football decision game and 3D lineup editor built with React and 
 
 Open `?mode=playbook` for four 5v5 attacks starting from a 1–2–1 diamond plus goalkeeper. Add names and shirt numbers, replay a move, or download it as a GIF. The animations adapt FIFA Training Centre coaching patterns. Each play links its source and is marked as pending on-pitch review.
 
-Open `?mode=playbook-6v6` for four 6v6 attacks from a 2–1–2 plus goalkeeper. Use the format links in the playbook to switch between 5v5 and 6v6. The playbook replaces the old lineup editor at `?mode=editor`. The coaching game remains on the homepage with a fixed overhead pitch.
+Open `?mode=playbook-6v6` for four attacks from 2–1–2 plus goalkeeper, or `?mode=playbook-11v11` for four attacks in 4–2–3–1. The format links switch between all three sizes. The playbook replaces the old lineup editor at `?mode=editor`. The coaching game remains on the homepage with a fixed overhead pitch.
 
 The milestone sections below record development history; later sections supersede earlier limitations.
 

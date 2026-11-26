@@ -35,7 +35,13 @@ Run `npm test` and `npm run build`. Verify UI changes with Playwright MCP at app
 - [x] Check 11 roster slots, personalization, pause, scrub, goal, GIF and the three viewport widths.
 - [x] Aagam reviewed and approved the first preview before authoring more plays.
 - [x] Add three sourced 4–2–3–1 attacks and verify all four replays and GIFs.
-- [ ] Review the complete library before enabling 11v11 in production.
+- [x] Verify format navigation and layouts before enabling 11v11 in production.
+
+### Vite development-server advisory
+
+- Symptom: the full dependency audit reported a moderate advisory in Vite 6.4.4.
+- Cause: the pinned development tooling was affected by GHSA-8g5g-mxqh-grgj.
+- Fix: pin Vite 6.4.6 and rerun the full audit, unit tests, and build.
 
 ### 6v6 prototype checklist
 

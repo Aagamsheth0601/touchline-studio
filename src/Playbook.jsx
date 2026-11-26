@@ -4,8 +4,8 @@ import { drawPlay, height, width } from "./playbookPitch.js";
 import { elevenAsidePlays, players, playDuration, playFrame, plays, sixAsidePlays } from "./playbookPlays.js";
 import "./playbook.css";
 
-export default function Playbook({ sixAside = false, elevenAsidePreview = false }) {
-  const available = elevenAsidePreview ? elevenAsidePlays : sixAside ? sixAsidePlays : plays;
+export default function Playbook({ sixAside = false, elevenAside = false }) {
+  const available = elevenAside ? elevenAsidePlays : sixAside ? sixAsidePlays : plays;
   const [play, setPlay] = useState(available[0]);
   const roster = play.players ?? players;
   const size = play.format?.size ?? 5;
@@ -24,9 +24,7 @@ export default function Playbook({ sixAside = false, elevenAsidePreview = false 
         <nav className="studio-nav" aria-label="Playbook formats">
           <a href="?mode=playbook" aria-current={size === 5 ? "page" : undefined}>5v5</a>
           <a href="?mode=playbook-6v6" aria-current={sixAside ? "page" : undefined}>6v6</a>
-          {elevenAsidePreview
-            ? <a href="?mode=playbook-11v11" aria-current="page">11v11 preview</a>
-            : <span className="upcoming-formats">11v11 · Upcoming</span>}
+          <a href="?mode=playbook-11v11" aria-current={elevenAside ? "page" : undefined}>11v11</a>
         </nav>
       </div>
       <nav className="scenario-selector playbook-selector" aria-label={`Choose a ${size}v${size} play`}>

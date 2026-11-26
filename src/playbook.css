@@ -1,7 +1,6 @@
 .playbook .game-heading h1 { color: var(--studio-accent); }
 .playbook canvas { display: block; width: 100%; height: auto; }
 .playbook .game-heading { margin-bottom: 24px; }
-.upcoming-formats { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0; list-style: none; color: var(--studio-muted); }
 .playbook-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .playbook .playbook-selector button { min-width: 0; }
 .playbook .playbook-selector button small { line-height: 1.4; color: var(--studio-muted); }
